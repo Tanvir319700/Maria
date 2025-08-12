@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>💖 Romantic Proposal with Music & Animation 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+<style>
+  /* Reset & basics */
+  * {
+    box-sizing: border-box;
+  }
+  body, html {
+    margin: 0; padding: 0; height: 100%;
+    font-family: 'Dancing Script', cursive;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow-x: hidden;
+    color: rgb(255, 0, 0);
+  }
+
+  /* Container for pages */
+  .page {
+    display: none;
+    height: 100vh;
+    padding: 40px 20px 80px 20px;
+    text-align: center;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+  .page.active {
+    display: flex;
+    animation: fadeInSlideUp 1s ease forwards;
+  }
+
+  /* Text fade-in slide-up animation */
+  .animate-text > * {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInSlideUp 0.8s forwards;
+  }
+  .animate-text > *:nth-child(1) { animation-delay: 0.2s; }
+  .animate-text > *:nth-child(2) { animation-delay: 0.5s; }
+  .animate-text > *:nth-child(3) { animation-delay: 0.8s; }
+  .animate-text > *:nth-child(4) { animation-delay: 1.1s; }
+  .animate-text > *:nth-child(5) { animation-delay: 1.4s; }
+
+  @keyframes fadeInSlideUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Headings and texts */
+  h1 {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 5px #b83258;
+  }
+  p {
+    font-size: 1.5rem;
+    max-width: 600px;
+    margin: 0 auto 25px auto;
+    line-height: 1.6;
+    text-shadow: 1px 1px 3px #bb5777;
+  }
+
+  /* Buttons */
+  button {
+    background: rgb(255, 0, 0);
+    color: #ff4f81;
+    border: none;
+    padding: 14px 32px;
+    font-size: 1.3rem;
+    border-radius: 40px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgb(255 79 129 / 0.5);
+    transition: all 0.3s ease;
+  }
+  button:hover {
+    background: #ff4f81;
+    color: white;
+    transform: scale(1.1);
+  }
+
+  /* Hearts and petals layers */
+  .hearts, .petals {
+    pointer-events: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  /* Heart styles */
+  .heart {
+    position: absolute;
+    font-size: 24px;
+    animation: floatHearts 5s linear forwards;
+  }
+  @keyframes floatHearts {
+    0% { transform: translateY(100vh) scale(0); opacity: 1;}
+    80% { opacity: 1;}
+    100% { transform: translateY(-10vh) scale(1); opacity: 0;}
+  }
+
+  /* Petal styles */
+  .petal {
+    position: absolute;
+    font-size: 20px;
+    opacity: 0.9;
+    animation: fallPetals linear forwards;
+  }
+  @keyframes fallPetals {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.9;}
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0;}
+  }
+
+  /* FadeIn animation */
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+
+  /* Audio control button at bottom */
+  #audioControl {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    background: #ff4f81;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(255,79,129,0.7);
+    cursor: pointer;
+    z-index: 1000;
+    user-select: none;
+  }
+  #audioControl svg {
+    fill: white;
+    width: 28px;
+    height: 28px;
+  }
+
+  /* Image slider in page5 */
+  .slider {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .slide {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    cursor: pointer;
+    flex: 0 0 280px;
+    box-shadow: 0 4px 15px rgb(255 79 129 / 0.4);
+    transition: transform 0.3s ease;
+  }
+  .slide img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  .slide:hover img {
+    transform: scale(1.05);
+  }
+  .caption {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 10px;
+    font-size: 1.1rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 0 0 15px 15px;
+  }
+  .slide:hover .caption {
+    opacity: 1;
+  }
+
+  /* Lyrics container in page6 */
+  .lyrics-container {
+    position: relative;
+    height: 150px;
+    width: 80%;
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    overflow: hidden;
+    border-radius: 15px;
+    background: rgba(0,0,0,0.5);
+    padding: 1rem;
+    font-size: 1.3rem;
+    line-height: 1.6;
+    color: #fff;
+    text-align: center;
+  }
+  .lyrics {
+    position: absolute;
+    bottom: -100%;
+    width: 100%;
+    animation: scrollLyrics 25s linear forwards;
+  }
+  @keyframes scrollLyrics {
+    0% { bottom: -100%; }
+    100% { bottom: 100%; }
+  }
+
+  /* Song name box on bottom left */
+  #songNameBox {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(255, 79, 129, 0.8);
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 1px 1px 3px #800040;
+    animation: pulseGlow 2.5s infinite ease-in-out;
+    z-index: 999;
+  }
+  @keyframes pulseGlow {
+    0%, 100% { text-shadow: 0 0 5px #fff, 0 0 10px #ff4f81, 0 0 20px #ff4f81; }
+    50% { text-shadow: 0 0 10px #fff, 0 0 20px #ff4f81, 0 0 30px #ff4f81; }
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    h1 { font-size: 2.3rem; }
+    p { font-size: 1.1rem; }
+    button { font-size: 1.1rem; padding: 12px 24px; }
+    .slide { flex: 1 1 100%; }
+    #songNameBox { font-size: 1rem; padding: 8px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hearts and petals layers -->
+<div class="hearts"></div>
+<div class="petals"></div>
+
+<!-- Pages -->
+<div id="page1" class="page active animate-text">
+  <h1>🌹 Welcome My Love 🌹</h1>
+  <p>আজকে তোমার জন্য একটা স্পেশাল সারপ্রাইজ আছে 💌</p>
+  <button onclick="changePage(2)">See Surprise 💖</button>
+</div>
+
+<div id="page2" class="page animate-text">
+  <h1>💍 Will You Be Mine Forever? 💍</h1>
+  <p>তুমি আমার জীবনের সবচেয়ে সুন্দর উপহার ❤️  
+  তুমি কি আমার সাথে এই সুন্দর যাত্রায় সারা জীবন কাটাবে?</p>
+  <button onclick="changePage(3)">💖 Yes, I Love You 💖</button>
+</div>
+
+<div id="page3" class="page animate-text">
+  <h1>💘 I Love You Too 💘</h1>
+  <p>তুমি আমার জীবনের সবচেয়ে বড় সুখ…  
+  আজ থেকে আমি চিরদিন তোমার 💞</p>
+  <button onclick="changePage(4)">💌 My Feelings</button>
+</div>
+
+<div id="page4" class="page animate-text">
+  <h1>💌 My Heart's Words 💌</h1>
+  <p>তুমি জানো না তুমি আমার জন্য কতটা মূল্যবান…  
+  প্রতিদিন তোমার কথা ভাবতে ভাবতে ঘুম আসে,  
+  প্রতিটি সকাল তোমার হাসি দিয়ে শুরু করতে চাই।  
+  জীবন যত কঠিনই হোক, আমি প্রতিটি মুহূর্তে তোমার পাশে থাকতে চাই,  
+  তোমাকে রক্ষা করতে চাই, ভালোবাসতে চাই…  
+  আমার জীবনের শেষ নিশ্বাস পর্যন্ত 💖😭</p>
+  <button onclick="changePage(5)">📸 Memories Gallery</button>
+</div>
+
+<div id="page5" class="page animate-text">
+  <h1>📸 Our Sweet Memories</h1>
+  <div class="slider" aria-label="Photo memories gallery">
+    <div class="slide" tabindex="0">
+      <img src="https://i.pinimg.com/736x/cf/ff/e8/cfffe84e00295169068b850ae6b4e3e1.jpg" alt="আমাদের প্রথম দেখা" />
+      <div class="caption">আমাদের প্রথম দেখা 💖</div>
+    </div>
+    <div class="slide" tabindex="0">
+      <img src="https://i.pinimg.com/736x/1b/73/4c/1b734c0d4d4cedcc671ab5f25e17f26a.jpg" alt="তোমার মিষ্টি হাসি" />
+      <div class="caption">তোমার সেই মিষ্টি হাসি 🌸</div>
+    </div>
+    <div class="slide" tabindex="0">
+      <img src="https://i.pinimg.com/736x/65/43/2c/65432cf5591019a24feba0d5222d6b2f.jpg" alt="আমাদের প্রথম ভ্রমণ" />
+      <div class="caption">আমাদের প্রথম ভ্রমণ ✈️</div>
+    </div>
+  </div>
+  <button onclick="changePage(6)">🎵 Our Song & Lyrics</button>
+</div>
+
+<div id="page6" class="page animate-text">
+  <h1>🎵 Our Song & Lyrics 🎵</h1>
+  <p><strong>Song Name:</strong> Romantic Violin</p>
+  <p><strong>Artist:</strong> Free Music from Pixabay</p>
+  <div class="lyrics-container" aria-label="Song lyrics">
+    <div class="lyrics" aria-live="polite" aria-atomic="true">
+      আমি তোমায় ভালোবাসি,<br/>
+      প্রতিদিন তোমার কথা ভাবি,<br/>
+      আমার জীবনের আলো তুমি,<br/>
+      হৃদয়ের রাজকন্যা তুমি।<br/><br/>
+      তোমার হাসিতে জগৎ রঙিন,<br/>
+      তোমার চোখে স্বপ্ন জাগে,<br/>
+      তোমার সাথে কাটাই সময়,<br/>
+      প্রেমের গান গাই আমি।<br/><br/>
+      চলো হাত ধরেই যাই,<br/>
+      সুখ-দুঃখে পাশে থাকি,<br/>
+      সারা জীবন তোমার হই,<br/>
+      হৃদয় দিয়ে ভালোবাসি।<br/>
+    </div>
+  </div>
+  <button onclick="changePage(1)">🔙 Back to Start</button>
+</div>
+
+<!-- Background music audio -->
+<audio id="bgMusic" src="SSYouTube.online_Egiye De [SlowedReverb] - Arijit Singh Shudhu Tomari Jonyo Bengali Lofi 10 PM LOFi_360p" loop></audio>
+<button onclick="document.getElementById('bgMusic').play()">Play Music</button>
+
+<!-- Audio control button -->
+<div id="audioControl" aria-label="Play or pause background music" role="button" tabindex="0" title="Play/Pause music">
+  <!-- Play icon (default) -->
+  <svg id="playIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M8 5v14l11-7z"/>
+  </svg>
+  <!-- Pause icon (hidden initially) -->
+  <svg id="pauseIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="display:none;">
+    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+  </svg>
+</div>
+
+<!-- Song Name Box -->
+<div id="songNameBox" aria-label="Current song name">
+  🎵 Developer By Tanvir Hossain
+</div>
+
+<script>
+  // Page switching
+  function changePage(num) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const newPage = document.getElementById('page' + num);
+    newPage.classList.add('active');
+
+    // Restart animation for text on page change
+    if(newPage.classList.contains('animate-text')) {
+      const children = newPage.children;
+      for(let i=0; i < children.length; i++) {
+        children[i].style.animation = 'none';
+        children[i].offsetHeight; // trigger reflow
+        children[i].style.animation = '';
+      }
+    }
+  }
+
+  // Hearts creation
+  function createHearts() {
+    const container = document.querySelector('.hearts');
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+    heart.style.fontSize = (Math.random() * 16 + 16) + 'px';
+    const heartEmojis = ['❤️', '💖', '💘', '💕'];
+    heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    container.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+  setInterval(createHearts, 350);
+
+  // Petals creation
+  function createPetals() {
+    const container = document.querySelector('.petals');
+    const petal = document.createElement('div');
+    petal.classList.add('petal');
+    petal.style.left = Math.random() * 100 + 'vw';
+    petal.style.animationDuration = (Math.random() * 5 + 5) + 's';
+    petal.style.fontSize = (Math.random() * 14 + 14) + 'px';
+    petal.textContent = '🌸';
+    container.appendChild(petal);
+    setTimeout(() => petal.remove(), 11000);
+  }
+  setInterval(createPetals, 500);
+
+  // Background music play/pause controls
+  const bgMusic = document.getElementById('bgMusic');
+  const audioControl = document.getElementById('audioControl');
+  const playIcon = document.getElementById('playIcon');
+  const pauseIcon = document.getElementById('pauseIcon');
+
+  // Try autoplay on load (may be blocked by browser)
+  window.addEventListener('load', () => {
+    bgMusic.volume = 0.4;
+    bgMusic.play().catch(() => {
+      // Autoplay blocked, show play button
+      playIcon.style.display = 'block';
+      pauseIcon.style.display = 'none';
+    });
+    // If plays, show pause icon
+    bgMusic.onplaying = () => {
+      playIcon.style.display = 'none';
+      pauseIcon.style.display = 'block';
+    }
+    bgMusic.onpause = () => {
+      playIcon.style.display = 'block';
+      pauseIcon.style.display = 'none';
+    }
+  });
+
+  // Toggle play/pause on button click or keyboard Enter/Space
+  function toggleAudio() {
+    if(bgMusic.paused) {
+      bgMusic.play();
+    } else {
+      bgMusic.pause();
+    }
+  }
+  audioControl.addEventListener('click', toggleAudio);
+  audioControl.addEventListener('keydown', e => {
+    if(e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggleAudio();
+    }
+  });
+</script>
+
+</body>
+</html>
